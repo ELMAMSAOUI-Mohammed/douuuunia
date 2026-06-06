@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pour Dounia</title>
+    <style>
+        /* Configuration Mobile & Reset */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(180deg, #1a0813 0%, #3b142c 50%, #5c1e43 100%);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Arrière-plan magique */
+        .stars-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Carte Principale */
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 90%;
+            max-width: 400px;
+            padding: 30px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 10;
+            transform: scale(0.9);
+            animation: cardEntrance 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cardEntrance {
+            to { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin: 0 0 10px 0;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 117, 140, 0.3);
+            animation: pulseTitle 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseTitle {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+
+        /* Navigation par Onglets */
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px;
+            border-radius: 20px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 12px 5px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 2;
+            transition: color 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+        }
+
+        .tab-glider {
+            position: absolute;
+            height: calc(100% - 10px);
+            width: calc(50% - 5px);
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            border-radius: 15px;
+            top: 5px;
+            left: 5px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+        }
+
+        /* Conteneur de Texte */
+        .content-box {
+            position: relative;
+            min-height: 180px;
+        }
+
+        .text-content {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.4s, transform 0.4s;
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #f3e5ee;
+            text-align: left;
+        }
+
+        .text-content.active {
+            position: relative;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Zone de la Question */
+        .question-text {
+            margin-top: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #ff7eb3;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            position: relative;
+            height: 55px;
+        }
+
+        .action-btn {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            flex: 1.2;
+            z-index: 11;
+        }
+
+        #noBtn {
+            background: #e0e0e0;
+            color: #333;
+            flex: 0.8;
+            position: relative;
+            z-index: 11;
+        }
+
+        /* Animations des particules */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-15vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Écran d'invitation au Date (Succès final) */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 3, 11, 0.96);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .big-heart {
+            font-size: 70px;
+            animation: heartbeat 0.8s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        @keyframes heartbeat {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        .date-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 117, 140, 0.3);
+            margin-top: 15px;
+            max-width: 320px;
+            box-shadow: 0 10px 25px rgba(255, 65, 108, 0.2);
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 25px;
+            margin-top: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="starsBox"></div>
+
+    <div class="card">
+        <h1>Pour Dounia ❤️</h1>
+        
+        <!-- Onglets -->
+        <div class="tabs">
+            <div class="tab-glider" id="glider"></div>
+            <button class="tab-btn active" onclick="moveGlider(0, 'excuse')">Mes Excuses</button>
+            <button class="tab-btn" onclick="moveGlider(1, 'amour')">Mon Amour</button>
+        </div>
+
+        <!-- Zone des Messages -->
+        <div class="content-box">
+            <div id="excuse" class="text-content active">
+                Dounia, je m'en veux terriblement d'avoir jeté un froid entre nous. Jamais je ne voudrais te faire de la peine, ton sourire est ce que j'ai de plus précieux.<br><br>
+                Je reconnais mes torts. S'il te plaît, accepte mes excuses et laisse-moi une chance de tout effacer. ✨
+            </div>
+            <div id="amour" class="text-content">
+                Tu es ma plus belle évidence. Chaque jour à tes côtés est une chance immense. J'aime tout chez toi : ta douceur, ton esprit et ta présence.<br><br>
+                Mon cœur ne bat que pour toi, Dounia. Je t'aime plus que tout et je ferai tout pour te rendre heureuse. 🌹
+            </div>
+        </div>
+
+        <!-- La Question Principale -->
+        <p class="question-text">Est-ce que tu me pardonnes ?</p>
+        
+        <div class="btn-group">
+            <button class="action-btn" id="yesBtn" onclick="celebrate()">Oui !</button>
+            <button class="action-btn" id="noBtn" ontouchstart="escapeButton()" onmouseover="escapeButton()">Non</button>
+        </div>
+    </div>
+
+    <!-- Écran de l'invitation mystère (s'active si elle clique sur Oui) -->
+    <div class="success-overlay" id="successScreen">
+        <div class="big-heart">✨💝✨</div>
+        <h2 style="font-size: 1.8em; margin: 10px 0; color: #ff7eb3;">Merci ma Dounia !</h2>
+        <p style="font-size: 1.05em; max-width: 300px; color: #f3e5ee; margin-bottom: 5px;">Tu as fait le plus beau des choix... 🥰</p>
+        
+        <div class="date-box">
+            <h3 style="margin: 0 0 10px 0; color: #fff; font-size: 1.2em;">🌹 Une surprise n'arrive jamais seule...</h3>
+            <p style="margin: 0; font-size: 0.95em; line-height: 1.5; color: #ffccd8;">
+                Puisque tout est effacé, j'aimerais fêter nos retrouvailles. <strong>Je t'invite officiellement en date !</strong> Prépare-toi, je m'occupe de tout. Dis-moi juste quand tu es libre.
+            </p>
+        </div>
+
+        <!-- Bouton pour qu'elle valide et vous prévienne -->
+        <button class="confirm-btn" onclick="alert('Envoie-lui un petit message maintenant pour caler la date ! 😉')">J'accepte le date ! 🥂</button>
+    </div>
+
+    <script>
+        function moveGlider(index, sectionId) {
+            const glider = document.getElementById('glider');
+            const buttons = document.querySelectorAll('.tab-btn');
+            glider.style.transform = `translateX(${index * 100}%)`;
+            buttons.forEach(btn => btn.classList.remove('active'));
+            buttons[index].classList.add('active');
+            document.querySelectorAll('.text-content').forEach(txt => txt.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        const starsBox = document.getElementById('starsBox');
+        const particlesTypes = ['❤️', '✨', '💖', '🌸', '⭐'];
+
+        function spawnParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerText = particlesTypes[Math.floor(Math.random() * particlesTypes.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 18 + 12) + 'px';
+            p.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            starsBox.appendChild(p);
+            setTimeout(() => p.remove(), 8000);
+        }
+        setInterval(spawnParticle, 250);
+
+        // Bouton non magique
+        function escapeButton() {
+            const noBtn = document.getElementById('noBtn');
+            const randomX = Math.random() * 160 - 80;
+            const randomY = Math.random() * 120 - 60;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Transition vers l'invitation au date
+        function celebrate() {
+            document.getElementById('successScreen').classList.add('active');
+            for(let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.classList.add('particle');
+                    p.innerText = '❤️';
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                    p.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    starsBox.appendChild(p);
+                }, i * 15);
+            }
+        }
+    </script>
+</body>
+</html>
